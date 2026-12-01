@@ -305,6 +305,14 @@ Las variables se incrustan al compilar. Revisa que los secretos
 **Settings → Secrets and variables → Actions**, y vuelve a ejecutar el flujo de
 despliegue.
 
+**El flujo falla con `Get Pages site failed` / `Not Found`.**
+Significa que GitHub Pages todavía no está activado en el repositorio. Entra a
+**Settings → Pages** y en **Build and deployment → Source** elige
+**GitHub Actions**. Después vuelve a ejecutar el flujo desde la pestaña
+**Actions → Deploy a GitHub Pages → Re-run all jobs**. No hace falta ningún
+token adicional: el flujo usa `GITHUB_TOKEN`, y `configure-pages` solo puede
+detectar el sitio cuando Pages ya está habilitado una vez.
+
 **El login dice “Esta cuenta no tiene permisos de administrador”.**
 El usuario existe en Auth pero no está en `public.admins`. Ejecuta el `insert`
 del paso 5 con el correo correcto y vuelve a iniciar sesión.
