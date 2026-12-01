@@ -1,4 +1,6 @@
-const rawSupportEmail = import.meta.env.VITE_SUPPORT_EMAIL?.trim() ?? '';
+const rawSupportEmail = (
+  import.meta.env.SUPPORT_EMAIL ?? import.meta.env.VITE_SUPPORT_EMAIL
+)?.trim() ?? '';
 
 /** Correo o contacto de soporte opcional (se configura en .env). */
 export const SUPPORT_EMAIL = rawSupportEmail;

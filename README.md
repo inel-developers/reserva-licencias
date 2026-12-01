@@ -103,14 +103,14 @@ En **Project Settings → API** copia:
 Crea un archivo `.env` en la raíz del proyecto (puedes copiar `.env.example`):
 
 ```env
-VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
-VITE_SUPABASE_ANON_KEY=tu-anon-key-publica
+SUPABASE_URL=https://tu-proyecto.supabase.co
+SUPABASE_ANON_KEY=tu-anon-key-publica
 ```
 
 Opcionalmente puedes definir el contacto de soporte que verán los usuarios:
 
 ```env
-VITE_SUPPORT_EMAIL=soporte@tu-dominio.com
+SUPPORT_EMAIL=soporte@tu-dominio.com
 ```
 
 > Usa únicamente la **anon key**. Nunca pongas la `service_role` key en el
@@ -190,7 +190,7 @@ npm run build
 El resultado queda en `dist/`. Puedes desplegarlo en Vercel, Netlify, Cloudflare
 Pages o cualquier hosting estático.
 
-- Configura las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el
+- Configura las variables `SUPABASE_URL` y `SUPABASE_ANON_KEY` en el
   panel del hosting.
 - Al ser una SPA con hash routing, no necesitas reglas de rewrite para las
   rutas.
@@ -202,13 +202,18 @@ El repositorio incluye el flujo
 publica automáticamente en GitHub Pages en cada push a `main` (o `master`).
 
 1. Sube el proyecto a un repositorio de GitHub (el `.env` **no** se sube).
-2. Entra a **Settings → Secrets and variables → Actions** y crea los secretos:
+2. Entra a **Settings → Secrets and variables → Actions**. Puedes crearlos en
+   la pestaña **Secrets** (recomendado) o en **Variables**; el flujo acepta
+   ambas. Crea:
 
-   | Secreto | Valor |
+   | Nombre | Valor |
    |---|---|
-   | `VITE_SUPABASE_URL` | Project URL de Supabase |
-   | `VITE_SUPABASE_ANON_KEY` | anon / publishable key |
-   | `VITE_SUPPORT_EMAIL` | Opcional: correo de soporte |
+   | `SUPABASE_URL` | Project URL de Supabase |
+   | `SUPABASE_ANON_KEY` | anon / publishable key |
+   | `SUPPORT_EMAIL` | Opcional: correo de soporte |
+
+   Asegúrate de crearlos a nivel de **repositorio**, no dentro de un
+   *environment* (los secretos de environment no llegan al job de build).
 
 3. Entra a **Settings → Pages** y en **Source** elige **GitHub Actions**.
 4. Haz push a `main` o ejecuta el flujo manualmente desde la pestaña
@@ -216,8 +221,15 @@ publica automáticamente en GitHub Pages en cada push a `main` (o `master`).
    `https://usuario.github.io/repositorio/`.
 
 > Vite incrusta las variables en el build. Por eso deben existir como secretos
-> del repositorio: sin ellas, la página publicada mostrará la pantalla de
-> servidor no conectado.
+> o variables del repositorio: sin ellas, la página publicada mostrará la
+> pantalla de servidor no conectado.
+>
+> El flujo incluye el paso **“Verificar variables de Supabase”**: en el log verás
+> `SUPABASE_URL: OK` o `SUPABASE_URL: FALTA`. Si dice FALTA, revisa el nombre y
+> que estén a nivel de repositorio. Los valores nunca se imprimen.
+>
+> Recuerda que el runner usa el `deploy.yml` que está **subido a GitHub**; si
+> editaste el flujo en local, primero haz commit y push.
 
 El proyecto usa `base: './'` en `vite.config.ts`, de modo que los recursos
 funcionan tanto en la raíz del dominio como en un subdirectorio
@@ -301,7 +313,7 @@ superior derecha permite reintentar con un clic.
 
 **GitHub Pages muestra la pantalla de servidor no conectado.**
 Las variables se incrustan al compilar. Revisa que los secretos
-`VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` existan en
+`SUPABASE_URL` y `SUPABASE_ANON_KEY` existan en
 **Settings → Secrets and variables → Actions**, y vuelve a ejecutar el flujo de
 despliegue.
 

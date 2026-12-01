@@ -17,6 +17,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Admite Secrets o Variables del repositorio, con o sin prefijo VITE_.
+    # El primer valor no vacío gana.
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL || vars.SUPABASE_URL || vars.VITE_SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY || vars.SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY }}
+      SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL || secrets.VITE_SUPPORT_EMAIL || vars.SUPPORT_EMAIL || vars.VITE_SUPPORT_EMAIL }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v7
@@ -27,6 +33,12 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Verificar variables de Supabase
+        run: |
+          if [ -n "$SUPABASE_URL" ]; then echo "SUPABASE_URL: OK"; else echo "SUPABASE_URL: FALTA"; fi
+          if [ -n "$SUPABASE_ANON_KEY" ]; then echo "SUPABASE_ANON_KEY: OK"; else echo "SUPABASE_ANON_KEY: FALTA"; fi
+          if [ -n "$SUPPORT_EMAIL" ]; then echo "SUPPORT_EMAIL: OK"; else echo "SUPPORT_EMAIL: opcional (vacío)"; fi
+
       - name: Instalar dependencias
         run: npm ci
 
@@ -34,10 +46,6 @@ jobs:
         run: npm run check
 
       - name: Compilar con variables de Supabase
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_SUPPORT_EMAIL: ${{ secrets.VITE_SUPPORT_EMAIL }}
         run: npm run build
 
       - name: Configurar Pages

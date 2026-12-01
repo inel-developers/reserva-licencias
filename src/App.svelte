@@ -37,7 +37,7 @@
     if (!isSupabaseConfigured) {
       if (import.meta.env.DEV) {
         console.warn(
-          '[Reserva de USBs] Falta configurar VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en el archivo .env. ' +
+          '[Reserva de USBs] Falta configurar SUPABASE_URL y SUPABASE_ANON_KEY en el archivo .env. ' +
             'A los usuarios se les mostrará el aviso genérico de problemas con el servidor.',
         );
       }
