@@ -70,6 +70,38 @@
       {/if}
     </div>
 
+    <div class="outage-apology">
+      <span class="apology-face" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none">
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <circle cx="9" cy="10" r="1.05" fill="currentColor" />
+          <circle cx="15" cy="10" r="1.05" fill="currentColor" />
+          <path
+            d="M7.8 16.4c1.1-1.6 2.5-2.4 4.2-2.4s3.1.8 4.2 2.4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M18.3 6.2c.5.7.8 1.3.8 1.9a1.5 1.5 0 0 1-3 0c0-.6.3-1.2.8-1.9.4-.5 1-.5 1.4 0Z"
+            fill="currentColor"
+            opacity="0.55"
+          />
+        </svg>
+      </span>
+      <p>
+        <strong>Lamentamos las molestias.</strong>
+        Estamos revisando el problema con calma; en cuanto se resuelva podrás
+        reservar de nuevo. Gracias por tu paciencia 🙏
+      </p>
+    </div>
+
     <p class="outage-meta">
       {#if lastCheckLabel}
         Último intento: {lastCheckLabel} ·
@@ -179,6 +211,57 @@
     gap: 8px;
   }
 
+  .outage-apology {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 13px 15px;
+    border: 1px solid var(--orange-100);
+    border-radius: 15px;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgb(255 105 0 / 0.1), transparent 62%),
+      linear-gradient(135deg, #fffbf7, #fff6f8);
+  }
+
+  .apology-face {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--orange-200);
+    color: var(--orange-500);
+    box-shadow: 0 6px 14px -8px rgb(255 105 0 / 0.55);
+    animation: face-bob 3.2s ease-in-out infinite;
+  }
+
+  .outage-apology p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .outage-apology strong {
+    display: block;
+    margin-bottom: 1px;
+    font-size: 12.5px;
+    color: var(--text-strong);
+  }
+
+  @keyframes face-bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+      transform: translateY(-3px) rotate(3deg);
+    }
+  }
+
   .outage-meta {
     margin: 16px 0 0;
     padding-top: 12px;
@@ -220,6 +303,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tape {
+      animation: none;
+    }
+
+    .apology-face {
       animation: none;
     }
   }
